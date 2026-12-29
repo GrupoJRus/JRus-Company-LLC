@@ -1,0 +1,642 @@
+:root {
+  --bg: #060a13;
+  --surface: #0e1627;
+  --surface-card: rgba(10, 16, 30, 0.86);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --line: rgba(148, 163, 184, 0.22);
+  --primary: #ff5a5f;
+  --primary-2: #ff8e53;
+  --primary-ink: #ffffff;
+  --gold: #ffb703;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #2ee673;
+  --whatsapp-ink: #041b0d;
+  --radius: 20px;
+  --container: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Fondo de tarima, sonido y luces profesionales con CSS puro */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(6, 10, 19, 0.72) 0%,
+      rgba(6, 10, 19, 0.62) 48%,
+      rgba(6, 10, 19, 0.9) 100%
+    ),
+    url("https://media.istockphoto.com/id/1415623131/photo/empty-music-concert-stage-illuminated-by-spotlights-with-copy-space.jpg?s=612x612&w=0&k=20&c=F6YAe-qE8VWhxHQ4f8TNRx-IP39A47tq5ZSFHQm2Y7s=");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(0, 187, 249, 0.22), transparent 36%),
+    radial-gradient(circle at 80% 20%, rgba(255, 90, 95, 0.22), transparent 38%),
+    radial-gradient(circle at 50% 62%, rgba(255, 183, 3, 0.12), transparent 45%);
+  pointer-events: none;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  background: rgba(6, 10, 19, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  box-shadow: 0 0 18px rgba(255, 90, 95, 0.7);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-menu a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--text);
+}
+
+.nav-menu .btn-nav {
+  color: var(--primary-ink);
+  padding: 0.58rem 1.05rem;
+  border-radius: 999px;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.88rem 1.45rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: var(--primary-ink);
+  box-shadow: 0 14px 30px -10px rgba(255, 90, 95, 0.6);
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: var(--whatsapp-ink);
+  box-shadow: 0 14px 28px -10px rgba(37, 211, 102, 0.55);
+}
+
+.btn-whatsapp:hover {
+  background: var(--whatsapp-hover);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Etiqueta */
+.eyebrow {
+  display: inline-block;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 183, 3, 0.14);
+  border: 1px solid rgba(255, 183, 3, 0.35);
+}
+
+/* Hero protagonista: Grupo JRus En Vivo */
+.hero {
+  padding: 5.5rem 0 4.2rem;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 1rem 0 0.55rem;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 15%, var(--gold) 65%, var(--primary-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.65));
+}
+
+.hero-subtitle {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero-lead {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.06rem;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.stat-card {
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.stat-accent {
+  background: linear-gradient(145deg, rgba(255, 90, 95, 0.24), rgba(155, 93, 229, 0.2));
+  border-color: rgba(255, 90, 95, 0.42);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Secciones */
+.section {
+  padding: 5rem 0;
+}
+
+.section-band {
+  background: rgba(10, 16, 30, 0.68);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 66ch;
+  margin-bottom: 3rem;
+}
+
+.section-head h2 {
+  margin: 0.85rem 0 0.65rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+
+/* Grid de servicios */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.branch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem;
+  border-radius: var(--radius);
+  background: var(--surface-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.branch-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent, var(--primary));
+}
+
+.branch-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent, var(--primary)) 65%, transparent);
+  box-shadow: 0 20px 36px -18px color-mix(in srgb, var(--accent, var(--primary)) 45%, transparent);
+}
+
+.branch-photo {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.branch-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent, var(--primary));
+  margin-bottom: 0.55rem;
+}
+
+.branch-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+.branch-card p {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.branch-link {
+  margin-top: auto;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.branch-card:hover .branch-link {
+  color: var(--accent, var(--primary));
+}
+
+/* Enfoque */
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.approach-grid h2 {
+  margin: 0.85rem 0 0.8rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.15;
+}
+
+.approach-copy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.pillars li {
+  padding: 1.2rem 1.4rem;
+  border-radius: 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.pillars strong {
+  color: var(--text);
+}
+
+/* Contacto */
+.contact-panel {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2.3rem;
+  border-radius: 24px;
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+
+.contact-info h2 {
+  margin: 0.85rem 0 0.75rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.contact-info p {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.direct-channels {
+  display: grid;
+  gap: 1rem;
+}
+
+.email-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(6, 10, 19, 0.75);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.email-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.email-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.email-value {
+  font-size: 0.98rem;
+  color: var(--gold);
+}
+
+.inquiry-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(6, 10, 19, 0.82);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.16);
+}
+
+.ramas-box {
+  margin: 0;
+  padding: 1rem 1.1rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(6, 10, 19, 0.6);
+}
+
+.ramas-box legend {
+  padding: 0 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.check-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.check-pill input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: rgba(6, 10, 19, 0.92);
+  padding: 2.5rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-stack {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.motto {
+  margin: 0;
+  padding: 1.35rem 1.6rem;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(90deg, rgba(255, 183, 3, 0.12), rgba(255, 90, 95, 0.08));
+  color: var(--text);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.final-motto {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Responsivo */
+@media (max-width: 980px) {
+  .hero-layout,
+  .approach-grid,
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .branches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-menu {
+    gap: 0.85rem;
+  }
+
+  .nav-menu a:not(.btn-nav) {
+    display: none;
+  }
+
+  .branches-grid,
+  .field-row,
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    padding: 1.4rem;
+  }
+}
